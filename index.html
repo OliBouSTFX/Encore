@@ -6,6 +6,7 @@
   <meta name="description" content="Encore helps fans vote for the artists they want to see in Atlantic Canadian cities.">
   <title>Encore — Your city. Your artists.</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhancements.css">
 </head>
 <body>
   <header class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
@@ -21,12 +22,32 @@
     <section class="how section" id="how"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> How it works</p><h2>From a wish list to a stage.</h2></div><p>One vote is a signal. Thousands of votes become a booking opportunity.</p></div><div class="steps">
       <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌖</div><h3>Choose your city</h3><p>Pick the place you want to see live music in next.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon">♡</div><h3>Vote for artists</h3><p>Back the performers you would buy a ticket to see.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Shape the lineup</h3><p>Promoters use collective demand to find their next market.</p></article>
     </div></div></section>
-    <section class="discover section" id="discover"><div class="container"><div class="section-heading discover-heading"><div><p class="eyebrow"><span></span> Discover artists</p><h2>Who should play near you?</h2></div><div class="city-control"><label for="citySelect">Show demand in</label><select id="citySelect" aria-label="Select city"><option>Halifax</option><option>Moncton</option><option>Fredericton</option><option>Charlottetown</option><option>St. John's</option><option>Montreal</option><option>Toronto</option></select></div></div><div class="artist-grid" id="artistGrid"></div></div></section>
-    <section class="my-votes section" id="my-votes"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> My votes</p><h2>Your requested lineup.</h2></div></div><div id="myVotesList" class="votes-list"></div></div></section>
+    <section class="discover section" id="discover"><div class="container">
+      <div class="section-heading discover-heading"><div><p class="eyebrow"><span></span> Discover artists</p><h2>Who should play near you?</h2></div><div class="city-control"><label for="citySelect">Show demand in</label><select id="citySelect" aria-label="Select city"><option>Halifax</option><option>Moncton</option><option>Fredericton</option><option>Charlottetown</option><option>St. John's</option><option>Montreal</option><option>Toronto</option></select></div></div>
+      <div class="artist-filters"><label class="search-control" for="artistSearch"><span aria-hidden="true">⌕</span><input id="artistSearch" type="search" placeholder="Search artists or genres" autocomplete="off"></label><label class="genre-control" for="genreFilter"><span>Genre</span><select id="genreFilter"><option value="all">All genres</option></select></label></div>
+      <p class="goal-note">Demand goals are illustrative. Reaching a goal does not guarantee a concert.</p>
+      <div class="artist-grid" id="artistGrid"></div>
+      <p id="noArtists" class="empty-state" hidden>No artists match your search. Try another name or genre.</p>
+    </div></section>
+    <section class="my-votes section" id="my-votes"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> My votes</p><h2>Your requested lineup.</h2></div></div><div id="myVotesList" class="votes-list"></div><p class="privacy-note">Your personal votes are stored locally in this browser and are not shared between devices.</p></div></section>
     <section class="dashboard section" id="dashboard"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> Promoter view</p><h2>Market demand.</h2></div><div class="dashboard-status"><span></span> Simulated live data</div></div><div class="dashboard-grid">
       <article class="chart-card"><div class="card-head"><div><span>Top demand</span><h3>Artists by city</h3></div><select id="dashboardCity" aria-label="Dashboard city"><option>Halifax</option><option>Moncton</option><option>Fredericton</option><option>Charlottetown</option><option>St. John's</option><option>Montreal</option><option>Toronto</option></select></div><div id="demandChart" class="demand-chart"></div></article>
       <article class="summary-card"><span class="summary-label">Selected market</span><h3 id="summaryCity">Halifax</h3><div class="summary-stat"><strong id="summaryVotes">0</strong><span>Total fan votes</span></div><div class="summary-stat"><strong id="summaryArtists">8</strong><span>Artists tracked</span></div><div class="demand-badge" id="demandBadge">Strongest: —</div></article>
-    </div></div></section>
+    </div>
+    <section class="simulator" aria-labelledby="simulatorTitle"><div class="simulator-heading"><div><p class="eyebrow"><span></span> Planning tool</p><h3 id="simulatorTitle">Tour Planning Simulator</h3><p>Explore how a potential show could pencil out using fictional inputs and simulated demand.</p></div><span class="simulation-tag">FICTIONAL SIMULATION</span></div>
+      <div class="simulator-controls">
+        <label>Artist<select id="simArtist" aria-label="Simulator artist"></select></label>
+        <label>City<select id="simCity" aria-label="Simulator city"><option>Halifax</option><option>Moncton</option><option>Fredericton</option><option>Charlottetown</option><option>St. John's</option><option>Montreal</option><option>Toronto</option></select></label>
+        <label class="range-field">Additional simulated fan demand <span class="field-value" id="extraDemandValue">0</span><input id="extraDemand" type="range" min="0" max="1000" step="10" value="0"><small>Added to the selected artist's current demand: <strong id="startingDemand">0 fan votes</strong></small></label>
+        <label class="range-field">Ticket purchase conversion <span class="field-value" id="conversionValue">10%</span><input id="conversionRate" type="range" min="1" max="100" step="1" value="10"></label>
+        <label>Venue capacity <span class="input-with-unit"><input id="venueCapacity" type="number" min="1" max="100000" step="1" value="500"><span>seats</span></span></label>
+        <label>Ticket price (CAD) <span class="input-with-unit"><span>$</span><input id="ticketPrice" type="number" min="0" max="10000" step="1" value="45"></span></label>
+      </div>
+      <div class="simulator-results" aria-live="polite"><div class="result-card"><span>Estimated ticket demand</span><strong id="estimatedDemand">0</strong><small>potential purchases</small></div><div class="result-card"><span>Projected occupancy</span><strong id="projectedOccupancy">0%</strong><small id="capacityResult">0 of 500 seats</small></div><div class="result-card"><span>Potential gross ticket revenue</span><strong id="grossRevenue">$0</strong><small>CAD, ticket sales capped at capacity</small></div></div>
+      <div class="simulator-bottom"><p id="simulationInterpretation">Choose an artist and city to explore a simulated scenario.</p><button id="resetSimulator" class="reset-button" type="button">Reset to original demand</button></div>
+      <p class="simulation-disclaimer">Forecasts are fictional simulations, not guarantees or financial advice. Potential gross ticket revenue is before expenses and does not equal profit.</p>
+    </section>
+    </div></section>
   </main>
   <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">E</span><span>ENCORE</span></a><p>Encore is a student prototype. All artists, statistics and forecasts are fictional.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
   <script src="script.js"></script>
